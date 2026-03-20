@@ -5,6 +5,7 @@ import type { Album } from "../api/albums";
 import { PAGE_SIZE } from "./AlbumsPage.loader";
 import { AlbumsFilter } from "../components/AlbumsFilter";
 import { AlbumsList } from "../components/AlbumsList";
+import { Breadcrumbs } from "../components/Breadcrumbs";
 
 export function AlbumsPage() {
     const { data: albums, total } = useLoaderData() as PageData<Album>;
@@ -23,6 +24,7 @@ export function AlbumsPage() {
 
     return (
         <div className="px-6 pb-2 pt-4 h-full flex flex-col">
+            <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Albums' }]} />
             <div className="flex items-center justify-between mb-4">
                 <h1 className="text-2xl font-bold">Albums</h1>
                 <AlbumsFilter />

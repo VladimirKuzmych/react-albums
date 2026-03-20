@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { Album } from '../api/albums';
 import { useUsers } from '../hooks/useUsers';
 
@@ -7,6 +7,7 @@ interface AlbumsListProps {
 }
 
 export function AlbumsList({ albums }: AlbumsListProps) {
+    const navigate = useNavigate();
     const { data: users } = useUsers();
     const usernameById = Object.fromEntries((users ?? []).map((u) => [u.id, u.username]));
 
@@ -22,7 +23,11 @@ export function AlbumsList({ albums }: AlbumsListProps) {
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
                     {albums.map((album) => (
-                        <tr key={album.id} className="hover:bg-gray-50 transition-colors">
+                        <tr
+                            key={album.id}
+                            className="hover:bg-gray-50 transition-colors cursor-pointer"
+                            onClick={() => navigate(`/albums/${album.id}`)}
+                        >
                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{album.id}</td>
                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{album.title}</td>
                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{usernameById[album.userId] ?? album.userId}</td>
