@@ -8,7 +8,12 @@ export interface Album {
 }
 
 export const albumsApi = {
-    getPage: async (params: { _limit: number; _start: number }): Promise<PageData<Album>> => {
+    getPage: async (params: {
+        _limit: number;
+        _start: number;
+        userId?: number;
+        title_like?: string;
+    }): Promise<PageData<Album>> => {
         const { data, headers } = await apiClient.get<Album[]>('/albums', { params });
         const total = parseInt(headers['x-total-count'] ?? '0', 10);
         return { data, total };

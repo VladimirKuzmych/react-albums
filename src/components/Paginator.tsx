@@ -32,7 +32,7 @@ export function Paginator({ page, totalPages, onPageChange }: PaginatorProps) {
 
             <button
                 onClick={() => onPageChange(page + 1)}
-                disabled={page === totalPages}
+                disabled={page >= totalPages}
                 className="px-3 py-1.5 rounded-md cursor-pointer text-sm font-medium text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
                 Next →
